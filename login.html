@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPM Wealth - Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* FULL SCREEN LOGIN */
+.login-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--dark);}
+
+/* LEFT PANEL */
+.login-left{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:48px;background:linear-gradient(160deg,#1a2e22 0%,#0F0C06 60%,#223c2a 100%);}
+.login-left-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;opacity:0.05;z-index:0;}
+.login-left::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(201,168,76,0.08) 0%,transparent 60%);z-index:1;}
+.ll-top{position:relative;z-index:2;}
+.ll-logo{display:flex;align-items:center;gap:10px;margin-bottom:60px;}
+.ll-logo-text{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;letter-spacing:4px;color:var(--gold);}
+.ll-heading{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,64px);font-weight:300;color:var(--cream);line-height:1.1;margin-bottom:24px;}
+.ll-heading em{font-style:italic;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 50%,var(--gold) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;}
+.ll-sub{font-size:14px;color:rgba(245,240,232,0.45);line-height:1.9;max-width:400px;}
+.ll-stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.ll-stat{text-align:center;padding:20px 12px;background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.12);border-radius:10px;}
+.ll-stat .n{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--gold);font-weight:300;animation:countGlow 4s ease infinite;}
+.ll-stat .l{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.35);margin-top:4px;}
+.ll-features{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:40px;}
+.ll-feat{display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(245,240,232,0.5);}
+.ll-feat::before{content:'✓';color:var(--gold);font-weight:600;flex-shrink:0;}
+
+/* RIGHT PANEL */
+.login-right{display:flex;flex-direction:column;justify-content:center;padding:60px 8%;background:rgba(255,255,255,0.02);position:relative;}
+.login-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(201,168,76,0.04) 0%,transparent 60%);}
+
+/* NAV-LIKE TOP BAR */
+.login-topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:rgba(15,12,6,0.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,0.08);}
+.login-topbar .contact-info{display:flex;gap:32px;align-items:center;}
+.login-topbar .ci{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(245,240,232,0.5);}
+.login-topbar .ci a{color:rgba(245,240,232,0.5);text-decoration:none;transition:color 0.3s;}
+.login-topbar .ci a:hover{color:var(--gold);}
+.login-topbar .ci-icon{font-size:14px;}
+
+/* FORM */
+.login-box{position:relative;z-index:1;max-width:400px;width:100%;margin:0 auto;}
+.login-title{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--cream);margin-bottom:6px;font-weight:400;}
+.login-sub{font-size:13px;color:rgba(245,240,232,0.4);margin-bottom:40px;}
+.login-card{background:rgba(255,255,255,0.04);border:1.5px solid rgba(201,168,76,0.15);border-radius:20px;padding:48px 40px;backdrop-filter:blur(20px);}
+.l-field{margin-bottom:20px;}
+.l-field label{display:block;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(201,168,76,0.7);font-weight:600;margin-bottom:8px;}
+.l-field input{width:100%;padding:14px 18px;border:1.5px solid rgba(201,168,76,0.15);border-radius:8px;background:rgba(255,255,255,0.04);font-family:'Jost',sans-serif;font-size:14px;color:var(--cream);outline:none;transition:all 0.3s;}
+.l-field input:focus{border-color:var(--gold);background:rgba(201,168,76,0.04);}
+.l-field input::placeholder{color:rgba(245,240,232,0.2);}
+.pw-wrap{position:relative;}
+.pw-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(245,240,232,0.3);cursor:pointer;font-size:16px;padding:4px;transition:color 0.3s;}
+.pw-toggle:hover{color:var(--gold);}
+.login-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--gold-dark) 0%,var(--gold) 40%,var(--gold-light) 60%,var(--gold-dark) 100%);background-size:200% auto;border:none;border-radius:8px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--dark);cursor:pointer;transition:all 0.4s;animation:shimmer 4s linear infinite;margin-top:8px;}
+.login-btn:hover{box-shadow:0 8px 32px rgba(201,168,76,0.4);transform:translateY(-1px);}
+.login-disclaimer{font-size:11px;color:rgba(245,240,232,0.2);text-align:center;margin-top:14px;line-height:1.6;}
+.login-disclaimer a{color:rgba(201,168,76,0.4);text-decoration:none;transition:color 0.3s;}
+.login-disclaimer a:hover{color:var(--gold);}
+.forgot-link{display:block;text-align:center;margin-top:20px;font-size:13px;color:rgba(201,168,76,0.6);text-decoration:none;transition:color 0.3s;letter-spacing:1px;}
+.forgot-link:hover{color:var(--gold);}
+.divider{display:flex;align-items:center;gap:16px;margin:24px 0;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(201,168,76,0.1);}
+.divider span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.2);}
+.register-link{display:block;text-align:center;font-size:13px;color:rgba(245,240,232,0.35);}
+.register-link a{color:var(--gold);text-decoration:none;font-weight:600;}
+.register-link a:hover{color:var(--gold-light);}
+
+/* FOOTER MINI */
+.login-footer{position:fixed;bottom:0;left:0;right:0;padding:14px 6%;background:rgba(15,12,6,0.9);backdrop-filter:blur(20px);border-top:1px solid rgba(201,168,76,0.08);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:rgba(245,240,232,0.2);}
+.login-footer div{display:flex;gap:20px;}
+.login-footer a{color:rgba(245,240,232,0.2);text-decoration:none;transition:color 0.3s;}
+.login-footer a:hover{color:var(--gold);}
+
+/* LOADING STATE */
+.login-btn.loading{opacity:0.7;cursor:not-allowed;}
+.error-msg{display:none;padding:12px 16px;background:rgba(220,53,69,0.1);border:1px solid rgba(220,53,69,0.2);border-radius:8px;color:#f8d7da;font-size:13px;text-align:center;margin-bottom:16px;}
+.error-msg.show{display:block;}
+
+/* POWERED BY */
+.powered-by{text-align:center;margin-top:32px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.15);}
+.powered-by a{color:rgba(245,240,232,0.2);text-decoration:none;}
+
+@media(max-width:1024px){
+  .login-page{grid-template-columns:1fr;}
+  .login-left{display:none;}
+  .login-right{min-height:100vh;padding:100px 8% 80px;}
+}
+@media(max-width:768px){
+  .login-topbar .contact-info{gap:16px;}
+  .login-card{padding:32px 24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="login-topbar">
+  <div style="display:flex;align-items:center;gap:10px;">
+   <a href="#" class="logo"><img src="logo-emp.png" alt="EPM Logo"><span class="logo-text">Wealth</span></a>
+    <span style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,240,232,0.2);margin-left:8px;">Excelsior Pinnacle Minds Pvt. Ltd.</span>
+  </div>
+  <div class="contact-info">
+    <div class="ci"><span class="ci-icon">📞</span><a href="tel:01204264717">0120-4264717</a></div>
+    <div class="ci"><span class="ci-icon">📱</span><a href="tel:9990202018">9990202018</a>, <a href="tel:9990202016">9990202016</a></div>
+    <div class="ci"><span class="ci-icon">✉️</span><a href="mailto:tanish@epmwealth.com">tanish@epmwealth.com</a></div>
+  </div>
+</div>
+
+<div class="login-page" style="padding-top:60px;padding-bottom:50px;">
+
+  <!-- LEFT PANEL -->
+  <div class="login-left">
+    <div class="login-left-bg"></div>
+    <div class="ll-top">
+      <div class="ll-logo">
+        <span class="ll-logo-text" style="font-size:28px;letter-spacing:6px;font-family:'Cormorant Garamond',serif;">EPM Wealth</span>
+      </div>
+      <div class="ll-heading">Sign-In to access<br>    great benefits    </div>
+      <p class="ll-sub">Access your personalised wealth dashboard, track your investments, and connect with your dedicated financial advisor — all in one place.</p>
+    </div>
+    <div class="ll-stats">
+      <div class="ll-stat"><div class="n count-up" data-target="100">0</div><div class="l">Cr+ AUM</div></div>
+      <div class="ll-stat"><div class="n count-up" data-target="1000">0</div><div class="l">Clients</div></div>
+      <div class="ll-stat"><div class="n count-up" data-target="25">0</div><div class="l">Cities</div></div>
+    </div>
+    <div class="ll-features">
+      <div class="ll-feat">Real-time portfolio tracking & analytics</div>
+      <div class="ll-feat">Capital gain & investment reports</div>
+      <div class="ll-feat">Direct communication with your advisor</div>
+      <div class="ll-feat">Secure, bank-grade encryption</div>
+      <div class="ll-feat">AMFI & BSE registered platform</div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="login-right">
+    <div class="login-box">
+      <div class="login-title">Welcome Back</div>
+      <div class="login-sub">Sign in to your EPM Wealth account</div>
+      
+      <div class="login-card">
+        <div class="error-msg" id="errorMsg">Invalid email or password. Please try again.</div>
+        <form onsubmit="handleLogin(event)">
+          <div class="l-field">
+            <label>Email Address</label>
+            <input type="email" id="emailInput" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="l-field">
+            <label>Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="passwordInput" placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" class="pw-toggle" onclick="togglePassword()" id="pwToggle">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="login-btn" id="loginBtn">Login</button>
+          <p class="login-disclaimer">By proceeding, I agree to <a href="#">T&C</a>, <a href="#">Privacy Policy</a> and <a href="#">Disclaimer</a></p>
+        </form>
+        <a href="#" class="forgot-link" onclick="handleForgot(event)">Forgot Password?</a>
+        <div class="divider"><span>New to EPM Wealth?</span></div>
+        <p class="register-link">Contact us to <a href="sessions.html">book a free session</a></p>
+      </div>
+
+      <div class="powered-by">Powered by <a href="#">FINTSO</a> &nbsp;•&nbsp; Excelsior Pinnacle Minds Pvt. Ltd.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER BAR -->
+<div class="login-footer">
+  <span>Excelsior Pinnacle Minds Pvt. Ltd. &nbsp;|&nbsp; 814, 8th Floor Wave Silver Tower, Sector 18, Noida, Uttar Pradesh, 201301 &nbsp;|&nbsp; Copyright © 2025 FINTSO. All rights reserved.</span>
+  <div><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Disclaimer</a></div>
+</div>
+
+<script>
+
+// Count-up for stats
+function countUp(el){const t=parseInt(el.dataset.target),s=t/(2000/16);let c=0;const i=setInterval(()=>{c=Math.min(c+s,t);el.textContent=Math.floor(c).toLocaleString()+'+';if(c>=t)clearInterval(i);},16);}
+setTimeout(()=>document.querySelectorAll('.count-up').forEach(el=>countUp(el)),2000);
+
+function togglePassword(){
+  const inp=document.getElementById('passwordInput');
+  const btn=document.getElementById('pwToggle');
+  if(inp.type==='password'){inp.type='text';btn.textContent='🔒';}
+  else{inp.type='password';btn.textContent='👁️';}
+}
+
+function handleLogin(e){
+  e.preventDefault();
+  const btn=document.getElementById('loginBtn');
+  const err=document.getElementById('errorMsg');
+  btn.textContent='Signing in...';
+  btn.classList.add('loading');
+  err.classList.remove('show');
+  
+  // Simulate API call
+  setTimeout(()=>{
+    btn.textContent='Login';
+    btn.classList.remove('loading');
+    // For demo, show error (in real app would redirect)
+    err.classList.add('show');
+  }, 1500);
+}
+
+function handleForgot(e){
+  e.preventDefault();
+  const email=document.getElementById('emailInput').value;
+  if(!email){alert('Please enter your email address first.');}
+  else{alert('Password reset link sent to: '+email);}
+}
+</script>
+</body>
+</html>

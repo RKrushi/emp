@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Other Services | EPM Wealth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+      /* ticker */
+  a.ticker-item {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+    .services-section { padding:100px 8%; background:var(--white); }
+    .services-big-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; max-width:1200px; margin:60px auto 0; }
+    .stats-strip       { padding:64px 8%; position:relative; overflow:hidden; }
+    .stats-inner       { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; max-width:1100px; margin:0 auto; position:relative; z-index:1; }
+    .extra-section     { padding:100px 8%; background:linear-gradient(160deg,#f8f4eb 0%,var(--white) 60%); }
+    .extra-grid        { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; max-width:1100px; margin:60px auto 0; }
+    .cta-section       { padding:100px 8%; background:linear-gradient(160deg,var(--cream) 0%,#f0ece3 100%); text-align:center; }
+    @media(max-width:1024px){ .services-big-grid{grid-template-columns:1fr 1fr;} .stats-inner{grid-template-columns:1fr 1fr;} .extra-grid{grid-template-columns:1fr;} }
+    @media(max-width:768px){ .services-big-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div class="social-float">
+  <div class="social-icons">
+    <a href="https://www.instagram.com/epm_wealth/" target="_blank" class="icon-box">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+    </a>
+</div>
+  <a href="https://www.youtube.com/@epmwealth101" target="_blank"> <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube"></a>
+  <a href="https://www.linkedin.com/company/epm-wealth/" target="_blank"> <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn"></a>
+  <a href="https://www.facebook.com/epmwealthadvisor" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" alt="Facebook"></a>
+</div>
+<a href="https://wa.me/919999939333" class="whatsapp-btn" target="_blank">💬</a>
+
+<nav id="navbar">
+  <a href="index.html" class="logo"><img src="logo-emp.png" alt="EPM Logo"><span class="logo-text">Wealth</span></a>
+  <div class="nav-links">
+    <a href="about.html" class="nav-link">About Us</a>
+    <div class="dropdown"><a href="#" class="nav-link">Financial Literacy ▾</a><div class="dropdown-menu"><a href="seminars.html">Seminar &amp; Webinar</a><a href="sessions.html">Book A Free Session</a></div></div>
+    <div class="dropdown"><a href="#" class="nav-link active">Solutions ▾</a><div class="dropdown-menu"><a href="portfolio.html">Portfolio Consultation</a><a href="wealth-creation.html">Wealth Creation</a><a href="wealth-protection.html">Wealth Protection</a><a href="other.html">Other Services</a></div></div>
+    <a href="entrepreneurial.html" class="nav-link" style="color:var(--gold)">Entrepreneurial Initiative</a>
+    <a href="login.html" class="nav-cta">Login</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-img" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1500&q=80');filter:brightness(0.28) saturate(0.6);"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-rings"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-label">Beyond the Basics</div>
+    <h1 class="hero-title" id="heroTitle"></h1>
+    <p class="hero-sub">Explore our full suite of additional wealth management and advisory services — tailored to help you grow, protect, and optimise your financial life at every stage.</p>
+  </div>
+  <div class="hero-breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="portfolio.html">Solutions</a> &nbsp;/&nbsp; Other Services</div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <a href="about.html" class="ticker-item">AMFI Registered — Code 100255</a>
+    <a href="about.html" class="ticker-item">BSE Registered — Code 1197501</a>
+    <a href="portfolio.html" class="ticker-item">Wealth Management</a>
+    <a href="portfolio.html" class="ticker-item">Portfolio Consultation</a>
+    <a href="sessions.html" class="ticker-item">Financial Independence</a>
+    <a href="entrepreneurial.html" class="ticker-item">Entrepreneurial Growth</a>
+    <a href="about.html" class="ticker-item">AMFI Registered — Code 100255</a>
+    <a href="about.html" class="ticker-item">BSE Registered — Code 1197501</a>
+    <a href="portfolio.html" class="ticker-item">Wealth Management</a>
+    <a href="portfolio.html" class="ticker-item">Portfolio Consultation</a>
+    <a href="sessions.html" class="ticker-item">Financial Independence</a>
+    <a href="entrepreneurial.html" class="ticker-item">Entrepreneurial Growth</a>
+  </div>
+</div>
+
+<section class="services-section">
+  <div style="text-align:center;">
+    <div class="section-label reveal section-label--center">All Services</div>
+    <h2 class="section-title reveal">Our   Additional   Services</h2>
+  </div>
+  <div class="services-big-grid">
+    <div class="card card--cream reveal stagger-1">
+      <span class="card-icon">💸</span>
+      <div class="card-num">01</div>
+      <div class="card-title">Tax Planning</div>
+      <div class="card-text">Legally minimise your tax liability through ELSS, HRA, 80C, and other provisions. We build a tax-efficient investment strategy aligned to your income profile.</div>
+    </div>
+    <div class="card card--cream reveal stagger-2">
+      <span class="card-icon">🏖️</span>
+      <div class="card-num">02</div>
+      <div class="card-title">Retirement Planning</div>
+      <div class="card-text">Build a retirement corpus with NPS, PPF, and pension plans. We calculate your target corpus and create a roadmap to get you there with confidence.</div>
+    </div>
+    <div class="card card--cream reveal stagger-3">
+      <span class="card-icon">✈️</span>
+      <div class="card-num">03</div>
+      <div class="card-title">NRI Financial Services</div>
+      <div class="card-text">Specialised advisory for NRIs — NRE/NRO account investments, repatriation planning, and India-based portfolio management.</div>
+    </div>
+    <div class="card card--cream reveal stagger-1">
+      <span class="card-icon">🏢</span>
+      <div class="card-num">04</div>
+      <div class="card-title">Corporate Advisory</div>
+      <div class="card-text">Employee benefits, corporate investment pools, and group insurance solutions for businesses of all sizes looking to optimize financial wellness.</div>
+    </div>
+    <div class="card card--cream reveal stagger-2">
+      <span class="card-icon">🎓</span>
+      <div class="card-num">05</div>
+      <div class="card-title">Financial Education</div>
+      <div class="card-text">Workshops, webinars, and one-on-one sessions to help you understand personal finance, investing, and building lasting financial literacy.</div>
+    </div>
+    <div class="card card--cream reveal stagger-3">
+      <span class="card-icon">🏠</span>
+      <div class="card-num">06</div>
+      <div class="card-title">Loan Advisory</div>
+      <div class="card-text">Home loan, education loan, and personal loan guidance — helping you choose the right lender, structure, and repayment plan for your needs.</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<div class="stats-strip bg-dark-green">
+  <div class="stats-inner">
+    <div class="stat-card reveal stagger-1"><div class="count-up" data-target="5000">0</div><div class="stat-label">Clients Served</div></div>
+    <div class="stat-card reveal stagger-2"><div class="count-up" data-target="500">0</div><div class="stat-label">Crore AUM</div></div>
+    <div class="stat-card reveal stagger-3"><div class="count-up" data-target="15">0</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-card reveal stagger-4"><div class="count-up" data-target="6">0</div><div class="stat-label">Service Categories</div></div>
+  </div>
+</div>
+
+<section class="extra-section">
+  <div style="text-align:center; margin-bottom:0;">
+    <div class="section-label reveal section-label--center">Specialised Solutions</div>
+    <h2 class="section-title reveal">Tailored for   Your Situation  </h2>
+  </div>
+  <div class="extra-grid">
+    <div class="cat-card reveal">
+      <div class="cat-icon">👶</div>
+      <div>
+        <div class="cat-title">Child Education Planning</div>
+        <div class="cat-text">Dedicated investment plans to fund your child's higher education — from school fees to IIT/IIM and beyond. Start early, grow steadily.</div>
+        <div class="cat-tags"><span class="cat-tag">SIP</span><span class="cat-tag">Child Plans</span><span class="cat-tag">Goal-Based</span></div>
+      </div>
+    </div>
+    <div class="cat-card reveal stagger-2">
+      <div class="cat-icon">💍</div>
+      <div>
+        <div class="cat-title">Marriage Planning</div>
+        <div class="cat-text">Build a dedicated corpus for your or your child's wedding — with a clear timeline and structured investment approach.</div>
+        <div class="cat-tags"><span class="cat-tag">5-10 Yr Plan</span><span class="cat-tag">Equity</span><span class="cat-tag">Debt Mix</span></div>
+      </div>
+    </div>
+    <div class="cat-card reveal stagger-3">
+      <div class="cat-icon">🌍</div>
+      <div>
+        <div class="cat-title">International Investment</div>
+        <div class="cat-text">Diversify globally through international mutual funds and ETFs. Get exposure to US markets, gold, and global sectors within the LRS limit.</div>
+        <div class="cat-tags"><span class="cat-tag">US Equity</span><span class="cat-tag">Gold ETF</span><span class="cat-tag">LRS</span></div>
+      </div>
+    </div>
+    <div class="cat-card reveal stagger-4">
+      <div class="cat-icon">📊</div>
+      <div>
+        <div class="cat-title">Portfolio Rebalancing</div>
+        <div class="cat-text">Periodic portfolio reviews and rebalancing to ensure your asset allocation stays aligned to your goals as markets and life circumstances evolve.</div>
+        <div class="cat-tags"><span class="cat-tag">Annual Review</span><span class="cat-tag">Rebalancing</span><span class="cat-tag">Optimisation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="section-label reveal section-label--center">Let's Talk</div>
+  <h2 class="section-title reveal" style="text-align:center;">Not Sure What<br>  You Need?  </h2>
+  <div class="cta-card reveal">
+    <span class="free-badge">FREE</span>
+    <div class="cta-meta cta-meta--center">
+      <div class="cta-meta-item"><div class="dot"></div>30 Minutes</div>
+      <div class="cta-meta-item"><div class="dot"></div>Web Conferencing</div>
+      <div class="cta-meta-item"><div class="dot"></div>Zero Obligation</div>
+    </div>
+    <p style="font-size:15px;color:#5a5348;line-height:1.85;margin-bottom:36px;text-align:center;">Book a free call and we'll help you figure out exactly which service fits your current financial situation, goals, and life stage.</p>
+    <div style="text-align:center;"><a href="https://calendly.com" target="_blank" class="btn-primary">Book Free Consultation →</a></div>
+    <p class="cal-note">No strings attached. No obligations. Just expert guidance.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;"><img src="logo-emp.png" alt="EPM Logo" style="height:44px;"><span style="font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);">Wealth</span></div>
+      <p>Bridging the gap between your reality and your purpose. AMFI &amp; BSE registered wealth management firm.</p>
+      <div class="footer-badges"><div class="badge">AMFI<br>Code 100255</div><div class="badge">BSE<br>Code 1197501</div></div>
+    </div>
+    <div class="footer-col"><h4>Navigate</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="portfolio.html">Portfolio</a><a href="wealth-creation.html">Wealth Creation</a><a href="wealth-protection.html">Wealth Protection</a></div>
+    <div class="footer-col"><h4>Connect</h4><a href="https://www.instagram.com/epm_wealth/" target="_blank">📷 Instagram</a><a href="https://www.youtube.com/@epmwealth101" target="_blank">▶ YouTube</a><a href="https://www.linkedin.com/company/epm-wealth/" target="_blank">in LinkedIn</a><a href="https://www.facebook.com/epmwealthadvisor" target="_blank">f Facebook</a></div>
+    <div class="footer-col"><h4>Office</h4><div class="footer-address"><strong>EPM Wealth</strong>612-A, 6th Floor, Wave Silver Tower,<br>Sector-18, Noida, UP 201301<br><br><a href="tel:+919899939333" style="color:var(--gold-dark);font-weight:600;">9899939333</a><br><a href="mailto:info@epmwealth.com" style="color:var(--footer-muted)">info@epmwealth.com</a></div></div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom"><span>Copyright © 2025 EPM Wealth. All Rights Reserved.</span><div><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a></div></div>
+</footer>
+
+<script>
+(function(){const words=[{text:'Other',em:false,delay:0.5},{text:'Services',em:false,delay:0.75}];const el=document.getElementById('heroTitle');words.forEach(({text,em,delay})=>{const s=document.createElement('span');s.className='word';s.style.animationDelay=delay+'s';if(em){const e=document.createElement('em');e.textContent=text;e.style.animationDelay=delay+'s';s.appendChild(e);}else s.textContent=text;el.appendChild(s);});})();
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60));
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:0.12,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+function countUp(el){const t=parseInt(el.dataset.target),s=t/(2200/16);let c=0;const i=setInterval(()=>{c=Math.min(c+s,t);el.textContent=Math.floor(c).toLocaleString()+'+';if(c>=t)clearInterval(i);},16);}
+const co=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){countUp(x.target);co.unobserve(x.target);}}),{threshold:0.5});
+document.querySelectorAll('.count-up').forEach(el=>co.observe(el));
+let mo=false;function toggleMenu(){document.querySelector('.nav-links').classList.toggle('open',mo=!mo);}
+</script>
+</body>
+</html>

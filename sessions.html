@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPM Wealth - Book A Free Session</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+    /* ticker */
+  a.ticker-item {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+/* HERO */
+.sessions-hero{min-height:60vh;position:relative;display:flex;align-items:center;background:linear-gradient(135deg,#0F0C06 0%,#1a2e22 50%,#0F0C06 100%);overflow:hidden;}
+.sessions-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%,rgba(201,168,76,0.08) 0%,transparent 60%);}
+.sessions-hero::after{content:'';position:absolute;top:50%;left:50%;width:600px;height:600px;border:1px solid rgba(201,168,76,0.05);border-radius:50%;transform:translate(-50%,-50%);animation:rotate 30s linear infinite;}
+.sessions-hero-content{position:relative;z-index:2;padding:140px 8% 80px;max-width:700px;}
+.sessions-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,7vw,96px);font-weight:300;color:var(--cream);line-height:1.05;margin-bottom:24px;}
+.sessions-hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 50%,var(--gold) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;}
+.sessions-hero p{font-size:15px;color:rgba(245,240,232,0.55);line-height:1.9;max-width:500px;}
+.free-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);padding:8px 20px;border-radius:100px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+
+/* FORM SECTION */
+.form-section{padding:100px 8%;background:var(--white);}
+.form-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1100px;margin:60px auto 0;align-items:start;}
+.booking-form{background:var(--cream);border:1.5px solid rgba(201,168,76,0.15);border-radius:20px;padding:48px 40px;}
+.booking-form h3{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--dark-mid);margin-bottom:8px;}
+.booking-form .form-sub{font-size:13px;color:var(--text-muted);margin-bottom:32px;line-height:1.7;}
+.f-field{margin-bottom:18px;}
+.f-field label{display:block;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px;}
+.f-field input,.f-field select,.f-field textarea{width:100%;padding:13px 16px;border:1.5px solid rgba(201,168,76,0.2);border-radius:8px;background:var(--white);font-family:'Jost',sans-serif;font-size:14px;color:var(--dark-mid);outline:none;transition:all 0.3s;resize:vertical;}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,0.1);}
+.f-field textarea{min-height:100px;}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-success-msg{display:none;margin-top:20px;padding:16px 20px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.3);border-radius:8px;color:var(--gold-dark);font-size:14px;text-align:center;}
+.disclaimer{font-size:11px;color:var(--text-muted);margin-top:12px;text-align:center;line-height:1.6;}
+
+/* INFO SIDE */
+.session-info h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,48px);color:var(--dark-mid);font-weight:400;margin-bottom:8px;}
+.session-info p{font-size:15px;color:var(--text-muted);line-height:1.9;margin-bottom:32px;}
+.session-details{display:flex;flex-direction:column;gap:16px;margin-bottom:40px;}
+.sd-item{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;background:var(--cream);border:1px solid rgba(201,168,76,0.1);border-radius:10px;transition:all 0.3s;}
+.sd-item:hover{border-color:var(--gold-light);transform:translateX(4px);}
+.sd-icon{font-size:22px;flex-shrink:0;width:44px;height:44px;border-radius:8px;background:rgba(201,168,76,0.08);display:flex;align-items:center;justify-content:center;}
+.sd-title{font-weight:600;color:var(--dark-mid);font-size:14px;margin-bottom:2px;}
+.sd-text{font-size:13px;color:var(--text-muted);}
+.session-promise{background:linear-gradient(135deg,#1a2e22,#0F0C06);border-radius:16px;padding:32px;border:1.5px solid rgba(201,168,76,0.2);}
+.session-promise h4{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--cream);margin-bottom:16px;}
+.promise-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.promise-list li{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(245,240,232,0.65);}
+.promise-list li::before{content:'✓';color:var(--gold);font-weight:600;flex-shrink:0;}
+
+/* TYPES OF SESSIONS */
+.session-types{padding:100px 8%;background:linear-gradient(160deg,#f8f4eb 0%,var(--white) 100%);}
+.types-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;}
+.type-card{background:var(--white);border:1.5px solid rgba(201,168,76,0.1);border-radius:16px;padding:36px 28px;text-align:center;transition:all 0.4s;cursor:pointer;}
+.type-card:hover,.type-card.active{border-color:var(--gold);box-shadow:0 16px 60px rgba(201,168,76,0.15);transform:translateY(-6px);}
+.type-card.active{background:linear-gradient(135deg,rgba(201,168,76,0.06),rgba(201,168,76,0.02));}
+.type-icon{font-size:44px;margin-bottom:16px;}
+.type-name{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--dark-mid);font-weight:600;margin-bottom:8px;}
+.type-dur{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.type-desc{font-size:12px;color:var(--text-muted);line-height:1.7;}
+
+/* TESTIMONIALS */
+.testi-band{padding:80px 8%;background:linear-gradient(135deg,#1a2e22 0%,#1F1A0E 60%,#223c2a 100%);}
+.testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:56px;}
+.testi-card{background:rgba(255,255,255,0.03);border:1.5px solid rgba(201,168,76,0.15);border-radius:14px;padding:32px 28px;position:relative;transition:all 0.4s;}
+.testi-card:hover{border-color:rgba(201,168,76,0.35);}
+.testi-card::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:80px;color:rgba(201,168,76,0.15);position:absolute;top:8px;left:20px;line-height:1;}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.7;color:rgba(245,240,232,0.85);font-style:italic;padding-top:32px;margin-bottom:20px;}
+.testi-auth{display:flex;align-items:center;gap:12px;}
+.t-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--dark);font-weight:600;}
+.t-n{font-size:12px;letter-spacing:1px;color:var(--gold);font-weight:600;}
+.t-r{font-size:11px;color:rgba(245,240,232,0.35);margin-top:2px;}
+
+/* FAQ */
+.faq-section{padding:100px 8%;background:var(--white);}
+.faq-inner{max-width:800px;margin:56px auto 0;}
+.faq-item{border-bottom:1px solid rgba(201,168,76,0.1);overflow:hidden;}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:22px 0;font-family:'Jost',sans-serif;font-size:15px;color:var(--dark-mid);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:500;}
+.faq-q:hover{color:var(--gold-dark);}
+.faq-icon{font-size:18px;color:var(--gold);transition:transform 0.3s;flex-shrink:0;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}
+.faq-a p{font-size:14px;color:var(--text-muted);line-height:1.8;padding-bottom:20px;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-item.open .faq-a{max-height:200px;}
+
+@media(max-width:1024px){
+  .form-layout{grid-template-columns:1fr;gap:48px;}
+  .types-grid{grid-template-columns:repeat(2,1fr);}
+  .testi-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .types-grid{grid-template-columns:1fr;}
+  .f-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="social-float">
+  <div class="social-icons">
+    <a href="https://www.instagram.com/epm_wealth/" target="_blank" class="icon-box">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+    </a>
+</div>
+  <a href="https://www.youtube.com/@epmwealth101" target="_blank"> <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube"></a>
+  <a href="https://www.linkedin.com/company/epm-wealth/" target="_blank"> <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn"></a>
+  <a href="https://www.facebook.com/epmwealthadvisor" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" alt="Facebook"></a>
+</div>
+<a href="https://wa.me/919999939333" class="whatsapp-btn" target="_blank">💬</a>
+
+<nav id="navbar">
+  <a href="#" class="logo"><img src="logo-emp.png" alt="EPM Logo"><span class="logo-text">Wealth</span></a>
+  <div class="nav-links">
+    <a href="about.html" class="nav-link">About Us</a>
+    <div class="dropdown">
+      <a href="#" class="nav-link" style="color:var(--gold)">Financial Literacy ▾</a>
+      <div class="dropdown-menu"><a href="seminars.html">Seminar &amp; Webinar</a><a href="sessions.html">Book A Free Session</a></div>
+    </div>
+    <div class="dropdown">
+      <a href="#" class="nav-link">Solutions ▾</a>
+      <div class="dropdown-menu"><a href="portfolio.html"">Portfolio Consultation</a><a href="wealth-creation.html">Wealth Creation</a><a href="wealth-protection.html">Wealth Protection</a></div>
+    </div>
+    <a href="entrepreneurial.html" class="nav-link">Entrepreneurial Initiative</a>
+    <a href="login.html" class="nav-cta">Login</a>
+  </div>
+  <div class="hamburger" onclick="this.parentElement.querySelector('.nav-links').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="sessions-hero">
+  <div class="sessions-hero-content">
+    <div class="free-badge">100% Free</div>
+    <h1>Book A<br>    Free Session    </h1>
+    <p>Take the first step towards financial independence. Our expert advisors are ready to guide you — completely free, no obligations.</p>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <a href="about.html" class="ticker-item">AMFI Registered — Code 100255</a>
+    <a href="about.html" class="ticker-item">BSE Registered — Code 1197501</a>
+    <a href="portfolio.html" class="ticker-item">Wealth Management</a>
+    <a href="portfolio.html" class="ticker-item">Portfolio Consultation</a>
+    <a href="sessions.html" class="ticker-item">Financial Independence</a>
+    <a href="entrepreneurial.html" class="ticker-item">Entrepreneurial Growth</a>
+    <a href="about.html" class="ticker-item">AMFI Registered — Code 100255</a>
+    <a href="about.html" class="ticker-item">BSE Registered — Code 1197501</a>
+    <a href="portfolio.html" class="ticker-item">Wealth Management</a>
+    <a href="portfolio.html" class="ticker-item">Portfolio Consultation</a>
+    <a href="sessions.html" class="ticker-item">Financial Independence</a>
+    <a href="entrepreneurial.html" class="ticker-item">Entrepreneurial Growth</a>
+  </div>
+</div>
+<!-- FORM + INFO -->
+<section class="form-section">
+  <div style="text-align:center;">
+    <div class="section-label reveal" style="justify-content:center;">Get Started</div>
+    <h2 class="section-title reveal">Book Your     Consultation    </h2>
+  </div>
+  <div class="form-layout">
+    <!-- FORM -->
+    <div class="booking-form reveal-left">
+      <h3>Schedule Your Session</h3>
+      <p class="form-sub">Fill in your details and we'll reach out within 24 hours to confirm your free consultation.</p>
+      <form id="bookingForm" onsubmit="handleSubmit(event)">
+        <div class="f-row">
+          <div class="f-field"><label>First Name *</label><input type="text" placeholder="Your first name" required></div>
+          <div class="f-field"><label>Last Name *</label><input type="text" placeholder="Your last name" required></div>
+        </div>
+        <div class="f-row">
+          <div class="f-field"><label>Phone Number *</label><input type="tel" placeholder="+91 XXXXX XXXXX" required></div>
+          <div class="f-field"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+        </div>
+        <div class="f-field"><label>City</label><input type="text" placeholder="Your city"></div>
+        <div class="f-field">
+          <label>Session Type *</label>
+          <select required>
+            <option value="">Select session type...</option>
+            <option>Portfolio Review</option>
+            <option>Wealth Creation Planning</option>
+            <option>Insurance & Protection</option>
+            <option>Retirement Planning</option>
+            <option>General Financial Advice</option>
+          </select>
+        </div>
+        <div class="f-field">
+          <label>Preferred Time Slot</label>
+          <select>
+            <option>Morning (9AM – 12PM)</option>
+            <option>Afternoon (12PM – 4PM)</option>
+            <option>Evening (4PM – 7PM)</option>
+          </select>
+        </div>
+        <div class="f-field"><label>Message (Optional)</label><textarea placeholder="Tell us a little about your financial goals..."></textarea></div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Book My Free Session →</button>
+        <p class="disclaimer">By submitting, you agree to our <a href="#" style="color:var(--gold-dark);">Terms & Conditions</a> and <a href="#" style="color:var(--gold-dark);">Privacy Policy</a>.</p>
+      </form>
+      <div class="form-success-msg" id="successMsg">🎉 Session booked! We'll contact you within 24 hours to confirm.</div>
+    </div>
+
+    <!-- INFO -->
+    <div class="session-info reveal-right">
+      <div class="section-label">What You Get</div>
+      <h2>Your Free 30-Minute     Consultation    </h2>
+      <p>In just 30 minutes, gain clarity on your financial future with a certified EPM Wealth advisor.</p>
+      <div class="session-details">
+        <div class="sd-item"><div class="sd-icon">⏱️</div><div><div class="sd-title">30 Minutes</div><div class="sd-text">Focused, personalized financial consultation</div></div></div>
+        <div class="sd-item"><div class="sd-icon">💻</div><div><div class="sd-title">Web or In-Person</div><div class="sd-text">Choose between video call or office visit</div></div></div>
+        <div class="sd-item"><div class="sd-icon">🌏</div><div><div class="sd-title">India Standard Time</div><div class="sd-text">Available across all major Indian cities</div></div></div>
+        <div class="sd-item"><div class="sd-icon">🆓</div><div><div class="sd-title">Completely Free</div><div class="sd-text">No fees, no strings, no pressure to invest</div></div></div>
+      </div>
+      <div class="session-promise">
+        <h4>Our Promise To You</h4>
+        <ul class="promise-list">
+          <li>Honest, unbiased financial guidance</li>
+          <li>Certified AMFI & BSE registered advisors</li>
+          <li>Customised recommendations for your goals</li>
+          <li>No hidden fees or pushy sales tactics</li>
+          <li>Full confidentiality guaranteed</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- SESSION TYPES -->
+<section class="session-types">
+  <div class="section-label reveal" style="justify-content:center;">Choose Your Path</div>
+  <h2 class="section-title reveal" style="text-align:center;">Types of     Sessions    </h2>
+  <div class="types-grid">
+    <div class="type-card reveal stagger-1 active">
+      <div class="type-icon">📊</div>
+      <div class="type-name">Portfolio Review</div>
+      <div class="type-dur">30 Minutes</div>
+      <div class="type-desc">Comprehensive review of your existing investments with actionable improvement suggestions.</div>
+    </div>
+    <div class="type-card reveal stagger-2">
+      <div class="type-icon">🌱</div>
+      <div class="type-name">Wealth Creation</div>
+      <div class="type-dur">30 Minutes</div>
+      <div class="type-desc">Build a personalized wealth creation roadmap using SIPs, equities, and mutual funds.</div>
+    </div>
+    <div class="type-card reveal stagger-3">
+      <div class="type-icon">🛡️</div>
+      <div class="type-name">Protection Planning</div>
+      <div class="type-dur">30 Minutes</div>
+      <div class="type-desc">Understand the right life, health, and asset insurance solutions for your family's security.</div>
+    </div>
+    <div class="type-card reveal stagger-4">
+      <div class="type-icon">🎯</div>
+      <div class="type-name">Goal Planning</div>
+      <div class="type-dur">30 Minutes</div>
+      <div class="type-desc">Map your financial goals — home, education, retirement — and create a step-by-step plan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-band">
+  <div class="section-label reveal" style="justify-content:center;"><span style="color:var(--gold)">◆</span>&nbsp;Client Stories</div>
+  <h2 class="section-title reveal" style="text-align:center;color:var(--cream);">What Clients Say After<br>Their     Free Session    </h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal stagger-1">
+      <div class="testi-quote">"I was skeptical about a free session but it completely changed how I think about money. My advisor was incredibly knowledgeable and gave me a clear roadmap."</div>
+      <div class="testi-auth"><div class="t-av">S</div><div><div class="t-n">Shantanu Gupta</div><div class="t-r">Managing Director, Roots Group Of Institutes</div></div></div>
+    </div>
+    <div class="testi-card reveal stagger-2">
+      <div class="testi-quote">"The free session helped me understand I was leaving money on the table. EPM's guidance has already grown my portfolio significantly."</div>
+      <div class="testi-auth"><div class="t-av">R</div><div><div class="t-n">Rajesh Gupta</div><div class="t-r">Business Owner, Delhi NCR</div></div></div>
+    </div>
+    <div class="testi-card reveal stagger-3">
+      <div class="testi-quote">"No pressure, just pure value. They listened to my goals and gave me a plan I could actually follow. Booked a second session the very next day!"</div>
+      <div class="testi-auth"><div class="t-av">P</div><div><div class="t-n">Priya Verma</div><div class="t-r">IT Professional, Lucknow</div></div></div>
+    </div>
+    <div class="testi-card reveal stagger-4">
+      <div class="testi-quote">"Finally, an advisor who speaks in plain language. The session was warm, professional and eye-opening. I've already referred 3 friends."</div>
+      <div class="testi-auth"><div class="t-av">A</div><div><div class="t-n">Anita Sharma</div><div class="t-r">Homemaker & Investor, Noida</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-label reveal" style="justify-content:center;">Common Questions</div>
+  <h2 class="section-title reveal" style="text-align:center;">Frequently Asked     Questions    </h2>
+  <div class="faq-inner">
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <button class="faq-q">Is the session really free? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>Yes, absolutely. Our initial consultation is 100% free with no hidden charges or obligation to invest. We believe in building trust first.</p></div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <button class="faq-q">How long is the session? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>Each session is approximately 30 minutes, focused entirely on understanding your financial situation and goals.</p></div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <button class="faq-q">Can I have the session online? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>Yes! We offer both in-person consultations at our Noida office and online video calls at your convenience.</p></div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <button class="faq-q">Do I need to bring any documents? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>No documents required for the initial session. Just come with your financial questions and goals in mind.</p></div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <button class="faq-q">How quickly will I be contacted? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><p>Our team will reach out within 24 hours of receiving your request to confirm the session time and details.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--gold);letter-spacing:6px;">EPM Wealth</span></div>
+      <p>Bridging the gap between your reality and your purpose. AMFI & BSE registered wealth management firm helping individuals achieve financial independence.</p>
+      <div class="footer-badges"><div class="badge">AMFI<br>Code 100255</div><div class="badge">BSE<br>Code 1197501</div></div>
+    </div>
+    <div class="footer-col"><h4>Navigate</h4><a href="index.html">Home</a><a href="seminars.html">Seminars & Webinars</a><a href="sessions.html">Book Free Session</a><a href="entrepreneurial.html">Entrepreneurial Initiative</a><a href="index.html#contact">Contact</a></div>
+    <div class="footer-col"><h4>Connect</h4><a href="https://www.instagram.com/epm_wealth/" target="_blank">📷 Instagram</a><a href="https://www.youtube.com/@epmwealth101" target="_blank">▶ YouTube</a><a href="https://www.linkedin.com/company/epm-wealth/" target="_blank">in LinkedIn</a><a href="https://www.facebook.com/epmwealthadvisor" target="_blank">f Facebook</a></div>
+    <div class="footer-col"><h4>Office</h4><div class="footer-address"><strong>EPM Wealth</strong><br>612-A, 6th Floor,<br>Wave Silver Tower,<br>Sector-18, Noida,<br>Uttar Pradesh 201301<br><br><a href="tel:+911204264717" style="color:var(--gold-dark);font-weight:600;">+91 0120 426 4717</a><br><a href="tel:+919899939333" style="color:var(--gold-dark);font-weight:600;">9899939333</a><br><a href="mailto:info@epmwealth.com" style="color:var(--footer-muted)">info@epmwealth.com</a></div></div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom"><span>Copyright © 2025 EPM Wealth. All Rights Reserved.</span><div><a href="#">Terms of Use</a><a href="#">Privacy Policy</a><a href="#">Disclaimer</a></div></div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60));
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+
+document.querySelectorAll('.type-card').forEach(c=>c.addEventListener('click',function(){document.querySelectorAll('.type-card').forEach(x=>x.classList.remove('active'));this.classList.add('active');}));
+
+function handleSubmit(e){e.preventDefault();document.getElementById('bookingForm').style.display='none';document.getElementById('successMsg').style.display='block';}
+function toggleFaq(item){item.classList.toggle('open');}
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wealth Protection | EPM Wealth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+      /* ticker */
+  a.ticker-item {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+    .highlights-section  { padding:100px 8%; background:var(--white); }
+    .highlights-grid     { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; max-width:1200px; margin:60px auto 0; }
+    .stats-strip         { padding:64px 8%; position:relative; overflow:hidden; }
+    .stats-inner         { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; max-width:1100px; margin:0 auto; position:relative; z-index:1; }
+    .categories-section  { padding:100px 8%; background:linear-gradient(160deg,#f8f4eb 0%,var(--white) 60%); }
+    .categories-intro    { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:end; margin-bottom:64px; }
+    .categories-grid     { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; max-width:1100px; margin:0 auto; }
+    .process-section     { padding:100px 8%; background:var(--white); }
+    .testimonials-section{ padding:100px 8%; position:relative; overflow:hidden; }
+    .testimonials-grid   { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:60px; }
+    .cta-section         { padding:100px 8%; background:linear-gradient(160deg,var(--cream) 0%,#f0ece3 100%); text-align:center; }
+    @media(max-width:1024px){
+      .highlights-grid{grid-template-columns:1fr 1fr;} .stats-inner{grid-template-columns:1fr 1fr;}
+      .categories-intro{grid-template-columns:1fr;gap:32px;} .categories-grid{grid-template-columns:1fr;}
+      .testimonials-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:768px){ .highlights-grid,.testimonials-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div class="social-float">
+  <div class="social-icons">
+    <a href="https://www.instagram.com/epm_wealth/" target="_blank" class="icon-box">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+    </a>
+</div>
+  <a href="https://www.youtube.com/@epmwealth101" target="_blank"> <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube"></a>
+  <a href="https://www.linkedin.com/company/epm-wealth/" target="_blank"> <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn"></a>
+  <a href="https://www.facebook.com/epmwealthadvisor" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" alt="Facebook"></a>
+</div>
+
+<a href="https://wa.me/919999939333" class="whatsapp-btn" target="_blank">💬</a>
+
+<nav id="navbar">
+  <a href="index.html" class="logo"><img src="logo-emp.png" alt="EPM Logo"><span class="logo-text">Wealth</span></a>
+  <div class="nav-links">
+    <a href="about.html" class="nav-link">About Us</a>
+    <div class="dropdown"><a href="#" class="nav-link">Financial Literacy ▾</a><div class="dropdown-menu"><a href="seminars.html">Seminar &amp; Webinar</a><a href="sessions.html">Book A Free Session</a></div></div>
+    <div class="dropdown"><a href="#" class="nav-link active">Solutions ▾</a><div class="dropdown-menu"><a href="portfolio.html">Portfolio Consultation</a><a href="wealth-creation.html">Wealth Creation</a><a href="wealth-protection.html">Wealth Protection</a><a href="other.html">Other Services</a></div></div>
+    <a href="entrepreneurial.html" class="nav-link" style="color:var(--gold)">Entrepreneurial Initiative</a>
+    <a href="login.html" class="nav-cta">Login</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-img" style="background-image:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1500&q=80');filter:brightness(0.28) saturate(0.6);"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-rings"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-label">Secure Your Legacy</div>
+    <h1 class="hero-title" id="heroTitle"></h1>
+    <p class="hero-sub">Comprehensive insurance solutions, estate planning, and risk management strategies to safeguard everything you've worked hard to build.</p>
+  </div>
+  <div class="hero-breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; <a href="portfolio.html">Solutions</a> &nbsp;/&nbsp; Wealth Protection</div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <a href="about.html" class="ticker-item">AMFI Registered — Code 100255</a>
+    <a href="about.html" class="ticker-item">BSE Registered — Code 1197501</a>
+    <a href="portfolio.html" class="ticker-item">Wealth Management</a>
+    <a href="portfolio.html" class="ticker-item">Portfolio Consultation</a>
+    <a href="sessions.html" class="ticker-item">Financial Independence</a>
+    <a href="entrepreneurial.html" class="ticker-item">Entrepreneurial Growth</a>
+    <a href="about.html" class="ticker-item">AMFI Registered — Code 100255</a>
+    <a href="about.html" class="ticker-item">BSE Registered — Code 1197501</a>
+    <a href="portfolio.html" class="ticker-item">Wealth Management</a>
+    <a href="portfolio.html" class="ticker-item">Portfolio Consultation</a>
+    <a href="sessions.html" class="ticker-item">Financial Independence</a>
+    <a href="entrepreneurial.html" class="ticker-item">Entrepreneurial Growth</a>
+  </div>
+</div>
+
+<section class="highlights-section">
+  <div style="text-align:center;">
+    <div class="section-label reveal section-label--center">Protection Solutions</div>
+    <h2 class="section-title reveal">Safeguard What      Matters Most     </h2>
+  </div>
+  <div class="highlights-grid">
+    <div class="card card--cream reveal stagger-1">
+      <span class="card-icon">🛡️</span>
+      <div class="card-num">01</div>
+      <div class="card-title">Life Insurance</div>
+      <div class="card-text">Ensure your family's financial security no matter what. We curate the best life and term insurance plans at competitive premiums.</div>
+    </div>
+    <div class="card card--cream reveal stagger-2">
+      <span class="card-icon">🏥</span>
+      <div class="card-num">02</div>
+      <div class="card-title">Health Insurance</div>
+      <div class="card-text">Comprehensive health covers for individuals and families — protecting you from medical emergencies without financial stress.</div>
+    </div>
+    <div class="card card--cream reveal stagger-3">
+      <span class="card-icon">📜</span>
+      <div class="card-num">03</div>
+      <div class="card-title">Estate Planning</div>
+      <div class="card-text">Structured wealth transfer strategies — wills, nominations, trusts — to ensure your legacy passes seamlessly to the next generation.</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<div class="stats-strip bg-dark-green">
+  <div class="stats-inner">
+    <div class="stat-card reveal stagger-1"><div class="count-up" data-target="5000">0</div><div class="stat-label">Families Protected</div></div>
+    <div class="stat-card reveal stagger-2"><div class="count-up" data-target="200">0</div><div class="stat-label">Crore Cover Placed</div></div>
+    <div class="stat-card reveal stagger-3"><div class="count-up" data-target="15">0</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-card reveal stagger-4"><div class="count-up" data-target="99">0</div><div class="stat-label">% Claim Support</div></div>
+  </div>
+</div>
+
+<section class="categories-section">
+  <div class="categories-intro">
+    <div>
+      <div class="section-label reveal-left">Protection Products</div>
+      <h2 class="section-title reveal-left">Our      Protection     <br>Products</h2>
+    </div>
+    <p class="reveal-right" style="font-size:17px;line-height:1.9;color:#5a5348;max-width:480px;">A comprehensive shield for every stage of life — from pure protection to investment-linked insurance plans.</p>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card reveal"><div class="cat-icon">🛡️</div><div><div class="cat-title">Term Insurance</div><div class="cat-text">High-cover, low-premium pure life protection plans to secure your family's financial future in your absence.</div><div class="cat-tags"><span class="cat-tag">Pure Risk</span><span class="cat-tag">High Cover</span><span class="cat-tag">Low Premium</span></div></div></div>
+    <div class="cat-card reveal stagger-2"><div class="cat-icon">🏥</div><div><div class="cat-title">Health Insurance</div><div class="cat-text">Individual, family floater, and critical illness plans covering hospitalisation, surgeries, and day-care procedures.</div><div class="cat-tags"><span class="cat-tag">Floater</span><span class="cat-tag">Critical Illness</span><span class="cat-tag">Top-Up</span></div></div></div>
+    <div class="cat-card reveal stagger-3"><div class="cat-icon">💼</div><div><div class="cat-title">ULIP Plans</div><div class="cat-text">Unit-linked insurance plans combining life cover with market-linked investment for dual benefits in one product.</div><div class="cat-tags"><span class="cat-tag">Insurance</span><span class="cat-tag">Investment</span><span class="cat-tag">Flexible</span></div></div></div>
+    <div class="cat-card reveal stagger-4"><div class="cat-icon">📜</div><div><div class="cat-title">Estate & Legacy</div><div class="cat-text">Will drafting, trust structuring, and nomination planning to ensure a smooth, dispute-free wealth transfer.</div><div class="cat-tags"><span class="cat-tag">Will</span><span class="cat-tag">Trust</span><span class="cat-tag">Nomination</span></div></div></div>
+  </div>
+</section>
+
+<section class="process-section">
+  <div style="text-align:center;">
+    <div class="section-label reveal section-label--center">Our Process</div>
+    <h2 class="section-title reveal">How We      Protect      You</h2>
+  </div>
+  <div class="process-steps reveal" style="margin-top:60px;">
+    <div class="process-step"><div class="step-num">01</div><div class="step-title">Risk Assessment</div><div class="step-text">We analyse your financial liabilities, dependents, and life stage to quantify your protection needs.</div></div>
+    <div class="process-step"><div class="step-num">02</div><div class="step-title">Product Matching</div><div class="step-text">Compare plans across leading insurers to find the best cover at the most competitive premium.</div></div>
+    <div class="process-step"><div class="step-num">03</div><div class="step-title">Seamless Onboarding</div><div class="step-text">End-to-end assistance with documentation, medical underwriting, and policy issuance.</div></div>
+    <div class="process-step"><div class="step-num">04</div><div class="step-title">Claim Support</div><div class="step-text">Dedicated team to assist with claim filing, follow-ups, and settlement — whenever you need us.</div></div>
+  </div>
+</section>
+
+<section class="testimonials-section bg-dark-green">
+  <div class="section-label reveal">Client Stories</div>
+  <h2 class="section-title section-title--white reveal">Protected &amp;      At Peace     </h2>
+  <div class="testimonials-grid">
+    <div class="card card--dark testimonial-card reveal stagger-1">
+      <div class="testimonial-quote">EPM helped my family get ₹1 crore life cover at under ₹800/month. The process was effortless.</div>
+      <div class="testimonial-author">Sunita Yadav — Noida</div>
+      <div class="testimonial-result">🛡️ ₹1 Cr cover at ₹780/mo</div>
+    </div>
+    <div class="card card--dark testimonial-card reveal stagger-2">
+      <div class="testimonial-quote">When my father was hospitalised, EPM's team guided us through the entire claim process. Invaluable support.</div>
+      <div class="testimonial-author">Vikram Singh — Lucknow</div>
+      <div class="testimonial-result">🏥 ₹4.2L claim settled in 7 days</div>
+    </div>
+    <div class="card card--dark testimonial-card reveal stagger-3">
+      <div class="testimonial-quote">Their estate planning advice gave me peace of mind knowing my family is protected and my assets will pass smoothly.</div>
+      <div class="testimonial-author">Neeraj Sharma — Delhi NCR</div>
+      <div class="testimonial-result">📜 Will + Trust structured</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="section-label reveal section-label--center">Get Protected</div>
+  <h2 class="section-title reveal" style="text-align:center;">Protect What You've<br>     Built     </h2>
+  <div class="cta-card reveal">
+    <span class="free-badge">FREE</span>
+    <div class="cta-meta cta-meta--center">
+      <div class="cta-meta-item"><div class="dot"></div>30 Minutes</div>
+      <div class="cta-meta-item"><div class="dot"></div>Web Conferencing</div>
+      <div class="cta-meta-item"><div class="dot"></div>Zero Obligation</div>
+    </div>
+    <p style="font-size:15px;color:#5a5348;line-height:1.85;margin-bottom:36px;text-align:center;">Book a free consultation and let our experts assess your protection needs. We'll recommend the right cover at the right premium — with full transparency.</p>
+    <div style="text-align:center;"><a href="https://calendly.com" target="_blank" class="btn-primary">Book Free Consultation →</a></div>
+    <p class="cal-note">No strings attached. No obligations. Just expert guidance.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;"><img src="logo-emp.png" alt="EPM Logo" style="height:44px;"><span style="font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);">Wealth</span></div>
+      <p>Bridging the gap between your reality and your purpose. AMFI &amp; BSE registered wealth management firm.</p>
+      <div class="footer-badges"><div class="badge">AMFI<br>Code 100255</div><div class="badge">BSE<br>Code 1197501</div></div>
+    </div>
+    <div class="footer-col"><h4>Navigate</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="portfolio.html">Portfolio</a><a href="wealth-creation.html">Wealth Creation</a><a href="wealth-protection.html">Wealth Protection</a></div>
+    <div class="footer-col"><h4>Connect</h4><a href="https://www.instagram.com/epm_wealth/" target="_blank">📷 Instagram</a><a href="https://www.youtube.com/@epmwealth101" target="_blank">▶ YouTube</a><a href="https://www.linkedin.com/company/epm-wealth/" target="_blank">in LinkedIn</a><a href="https://www.facebook.com/epmwealthadvisor" target="_blank">f Facebook</a></div>
+    <div class="footer-col"><h4>Office</h4><div class="footer-address"><strong>EPM Wealth</strong>612-A, 6th Floor, Wave Silver Tower,<br>Sector-18, Noida, UP 201301<br><br><a href="tel:+919899939333" style="color:var(--gold-dark);font-weight:600;">9899939333</a><br><a href="mailto:info@epmwealth.com" style="color:var(--footer-muted)">info@epmwealth.com</a></div></div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom"><span>Copyright © 2025 EPM Wealth. All Rights Reserved.</span><div><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a></div></div>
+</footer>
+
+<script>
+(function(){const words=[{text:'Wealth',em:false,delay:0.5},{text:'Protection',em:false,delay:0.75}];const el=document.getElementById('heroTitle');words.forEach(({text,em,delay})=>{const s=document.createElement('span');s.className='word';s.style.animationDelay=delay+'s';if(em){const e=document.createElement('em');e.textContent=text;e.style.animationDelay=delay+'s';s.appendChild(e);}else s.textContent=text;el.appendChild(s);});})();
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60));
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:0.12,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+function countUp(el){const t=parseInt(el.dataset.target),s=t/(2200/16);let c=0;const i=setInterval(()=>{c=Math.min(c+s,t);el.textContent=Math.floor(c).toLocaleString()+'+';if(c>=t)clearInterval(i);},16);}
+const co=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){countUp(x.target);co.unobserve(x.target);}}),{threshold:0.5});
+document.querySelectorAll('.count-up').forEach(el=>co.observe(el));
+let mo=false;function toggleMenu(){document.querySelector('.nav-links').classList.toggle('open',mo=!mo);}
+</script>
+</body>
+</html>
